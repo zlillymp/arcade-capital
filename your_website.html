@@ -1,0 +1,383 @@
+Below is a single-file, responsive, minimalist portfolio site. Save it as index.html. Replace the placeholder text and image URLs with your own.
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Portfolio of [Your Name], a photographer specializing in lifestyle, editorial, and portraits." />
+  <meta property="og:title" content="[Your Name] — Photographer" />
+  <meta property="og:description" content="Clean, minimalist portfolio of [Your Name], photographer." />
+  <meta property="og:type" content="website" />
+  <title>[Your Name] — Photographer</title>
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text:#0a0a0a;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --accent:#111827;
+      --radius: 12px;
+      --gap: clamp(0.9rem, 2vw, 1.25rem);
+      --container: 1200px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0b0b0b;
+        --text:#f5f5f5;
+        --muted:#a3a3a3;
+        --line:#222;
+        --accent:#e5e5e5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font: 400 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      text-rendering: optimizeLegibility;
+    }
+    img{ max-width:100%; height:auto; display:block; }
+    a{ color:inherit; text-decoration: none; }
+    .container{ width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+    .visually-hidden{ position:absolute!important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; }
+
+    /* Header */
+    .site-header{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: .9rem 0;
+    }
+    .brand{
+      font-weight:600; letter-spacing:.2px;
+    }
+    .menu{
+      display:flex; gap:1.25rem; align-items:center;
+    }
+    .menu a{
+      color:var(--muted);
+    }
+    .menu a[aria-current="page"], .menu a:hover{ color:var(--text); }
+    .nav-toggle{
+      display:none;
+      background:transparent; border:1px solid var(--line);
+      padding:.5rem .7rem; border-radius:10px; color:var(--text);
+    }
+    @media (max-width: 720px){
+      .nav-toggle{ display:block; }
+      .menu{
+        position: fixed; inset: 64px 1rem auto 1rem;
+        background: var(--bg);
+        border:1px solid var(--line);
+        border-radius: 12px;
+        padding: .75rem;
+        display:none; flex-direction:column; gap:.25rem;
+      }
+      .menu.open{ display:flex; }
+    }
+
+    /* Hero */
+    .hero{
+      padding: clamp(3rem, 8vw, 7rem) 0 clamp(2rem, 6vw, 4rem);
+      display:grid; place-items:center;
+      text-align:center;
+    }
+    .hero h1{
+      margin:0 0 .5rem 0;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height:1.05;
+      letter-spacing:-.5px;
+    }
+    .hero p{
+      margin:0 auto 1.25rem;
+      max-width: 48ch;
+      color:var(--muted);
+    }
+    .actions{ display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
+    .btn{
+      border:1px solid var(--line);
+      padding:.7rem 1rem;
+      border-radius: 999px;
+      font-weight:500;
+    }
+    .btn.primary{
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .btn:hover{ transform: translateY(-1px); transition:.15s ease; }
+
+    /* Work */
+    .section{ padding: clamp(2rem, 6vw, 4rem) 0; }
+    .section-header{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:1rem;
+      margin-bottom: 1rem;
+      border-bottom:1px solid var(--line);
+      padding-bottom:.6rem;
+    }
+    .section-header h2{
+      margin:0; font-size: clamp(1.2rem, 3vw, 1.6rem);
+      letter-spacing:.2px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: var(--gap);
+    }
+    .card{
+      position:relative; overflow:hidden; border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: color-mix(in oklab, var(--bg) 96%, transparent);
+    }
+    .card img{
+      aspect-ratio: 4/5; width:100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .card:hover img{ transform: scale(1.03); }
+    .cap{
+      position:absolute; inset:auto 0 0 0; padding:.6rem .7rem;
+      background: linear-gradient(to top, color-mix(in oklab, var(--bg) 85%, transparent), transparent);
+      display:flex; justify-content:space-between; align-items:center;
+      color: var(--text);
+      font-size:.9rem;
+    }
+    .cap span{ color:var(--muted); font-weight:400; }
+
+    /* About */
+    .about{
+      display:grid; gap: var(--gap);
+      grid-template-columns: 1fr .9fr;
+      align-items:center;
+    }
+    .about .portrait{
+      border-radius: var(--radius); overflow:hidden; border:1px solid var(--line);
+    }
+    .about h3{ margin:0 0 .5rem 0; font-size: clamp(1.1rem, 3vw, 1.4rem); }
+    .about p{ color:var(--muted); margin:0 0 1rem; }
+    .keylist{ display:flex; flex-wrap:wrap; gap:.5rem; }
+    .chip{
+      border:1px solid var(--line); border-radius:999px; padding:.35rem .7rem; color:var(--muted); font-size:.9rem;
+    }
+    @media (max-width: 960px){
+      .about{ grid-template-columns: 1fr; }
+    }
+
+    /* Contact */
+    .contact{
+      display:grid; gap: var(--gap);
+      grid-template-columns: 1.2fr .8fr;
+      align-items:start;
+    }
+    .card-lite{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1rem, 3vw, 1.25rem);
+    }
+    .contact a.link{ color: var(--text); border-bottom:1px solid var(--line); }
+    form{
+      display:grid; gap:.75rem;
+    }
+    input, textarea{
+      width:100%; padding:.8rem .9rem; border-radius:10px; border:1px solid var(--line);
+      background: transparent; color:var(--text); font: inherit;
+    }
+    textarea{ min-height: 130px; resize: vertical; }
+    .fine{ color:var(--muted); font-size:.9rem; }
+
+    /* Footer */
+    .site-footer{
+      padding: 2rem 0 3rem; border-top:1px solid var(--line); color:var(--muted);
+    }
+    .foot{
+      display:flex; gap:1rem; align-items:center; justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .social{ display:flex; gap:.6rem; }
+    .iconbtn{
+      display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line); border-radius:999px;
+      color:var(--text);
+    }
+    .iconbtn:hover{ transform: translateY(-1px); transition:.15s ease; }
+    svg{ width:18px; height:18px; }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav" role="navigation" aria-label="Main">
+      <a class="brand" href="#top">[Your Name]</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" data-toggle>Menu</button>
+      <nav id="menu" class="menu" data-nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero container" id="top">
+      <div>
+        <h1>[Your Name]</h1>
+        <p>Lifestyle, editorial, and portrait photographer based in [City]. Available worldwide.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">View work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="work-title">Selected work</h2>
+          <span class="fine">12 projects</span>
+        </div>
+        <div class="grid">
+          <!-- Replace src with your own image paths. Maintain descriptive alt text. -->
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?q=80&w=1200&auto=format&fit=crop" alt="Editorial portrait in soft window light" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Window Light <span>Editorial</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15cf70489?q=80&w=1200&auto=format&fit=crop" alt="Couple walking across a sunlit crosswalk" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Crosswalk <span>Lifestyle</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1520975682031-ae3f8a4c2f59?q=80&w=1200&auto=format&fit=crop" alt="Black and white studio portrait" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Form <span>Portrait</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1200&auto=format&fit=crop" alt="Hands holding coffee against a marble table" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Quiet Mornings <span>Editorial</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1508963493744-76fce69379c0?q=80&w=1200&auto=format&fit=crop" alt="Runner on an empty road at dusk" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Dusk Run <span>Commercial</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?q=80&w=1200&auto=format&fit=crop" alt="Fashion portrait with bold color gel lighting" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Gel <span>Fashion</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?q=80&w=1200&auto=format&fit=crop" alt="Minimal architecture with strong shadow" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Lines <span>Architecture</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?q=80&w=1200&auto=format&fit=crop" alt="Overhead table scene with props" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Tableau <span>Editorial</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="Concert crowd with vibrant lighting" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Stage <span>Event</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1520975940207-9793e87a5b83?q=80&w=1200&auto=format&fit=crop" alt="Cinematic street portrait at night" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Nocturne <span>Portrait</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop" alt="Backlit silhouette in doorway" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Threshold <span>Personal</span></figcaption>
+          </figure>
+          <figure class="card">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1200&auto=format&fit=crop" alt="Close-up detail of hands and jewelry" loading="lazy" decoding="async" width="1200" height="1500">
+            <figcaption class="cap">Detail <span>Still Life</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="portrait">
+          <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=1200&auto=format&fit=crop" alt="[Your Name] portrait" width="1200" height="1500" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <h2 id="about-title">About</h2>
+          <h3>I’m [Your Name], photographer based in [City].</h3>
+          <p>I create thoughtful, modern imagery for brands and people. My work blends natural light and clean compositions to tell honest stories.</p>
+          <div class="keylist" aria-label="Expertise">
+            <span class="chip">Editorial</span>
+            <span class="chip">Portraits</span>
+            <span class="chip">Lifestyle</span>
+            <span class="chip">Commercial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="card-lite">
+          <h2 id="contact-title">Contact</h2>
+          <p class="fine">For bookings, collaborations, or general inquiries:</p>
+          <p>
+            Email: <a class="link" href="mailto:hello@yourdomain.com">hello@yourdomain.com</a><br>
+            Instagram: <a class="link" href="https://instagram.com/yourhandle" target="_blank" rel="noopener">@@yourhandle</a>
+          </p>
+        </div>
+        <div class="card-lite" aria-labelledby="form-title">
+          <h3 id="form-title" style="margin-top:0">Send a message</h3>
+          <form name="contact" netlify method="post">
+            <input type="hidden" name="form-name" value="contact" />
+            <label class="visually-hidden" for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Name" required>
+            <label class="visually-hidden" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Email" required>
+            <label class="visually-hidden" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project" required></textarea>
+            <button class="btn primary" type="submit">Send</button>
+            <p class="fine">Or email me directly: hello@yourdomain.com</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot">
+      <div>© <span id="year"></span> [Your Name]. All rights reserved.</div>
+      <div class="social" aria-label="Social links">
+        <a class="iconbtn" href="mailto:hello@yourdomain.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+        </a>
+        <a class="iconbtn" href="https://instagram.com/yourhandle" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.2"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a class="iconbtn" href="https://behance.net/yourhandle" target="_blank" rel="noopener" aria-label="Behance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h6a3 3 0 1 1 0 6H4zM4 13h6a3 3 0 0 1 0 6H4zM14 10h8M14 18h8"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.querySelector('[data-toggle]');
+    const nav = document.querySelector('[data-nav]');
+    btn?.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // Close menu on link click (mobile)
+    nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> {
+      nav.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+    }));
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+Notes
+- Replace [Your Name], [City], email, and social links with your details.
+- Swap the Unsplash image URLs with your own images or local files (e.g., images/photo01.jpg).
+- Hosting: you can drop this file into Netlify, Vercel, or GitHub Pages. The included form works with Netlify if deployed there. Otherwise, change the form to use mailto: or your backend.

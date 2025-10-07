@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arcade Capital — Level Up Your Business Funding</title>
+  <meta name="description" content="Compare offers from top small-business lenders. Retro-arcade noir vibes. Fast pre-qual, no hard credit pull, funding in 24–72 hours." />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta property="og:title" content="Arcade Capital — Level Up Your Business Funding" />
+  <meta property="og:description" content="Compare offers from top small-business lenders. Retro-arcade noir vibes. Fast pre-qual, no hard credit pull, funding in 24–72 hours." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0b0f14/00e5ff&text=Arcade+Capital" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --bg-deep:#070b0f;
+      --ink:#d7e7ff;
+      --muted:#9cb3c7;
+      --accent:#00e5ff;
+      --accent-2:#ff00a8;
+      --accent-3:#7c00ff;
+      --accent-4:#f8f32b;
+      --good:#5aff7b;
+      --warn:#ffb000;
+      --danger:#ff4d6d;
+      --shadow: 0 0 12px rgba(0,229,255,.45), 0 0 42px rgba(124,0,255,.18);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'VT323', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 70% -20%, rgba(124,0,255,.15), transparent 60%),
+        radial-gradient(900px 500px at 10% 110%, rgba(255,0,168,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      overflow-x:hidden;
+      letter-spacing:.2px;
+    }
+    /* Subtle CRT scanlines */
+    .scanlines::before{
+      content:"";
+      position:fixed; inset:0; pointer-events:none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,.18) 0px,
+        rgba(0,0,0,.18) 1px,
+        rgba(0,0,0,0) 2px,
+        rgba(0,0,0,0) 3px
+      );
+      mix-blend-mode:multiply;
+      opacity:.55;
+      z-index:100;
+    }
+    /* Subtle flicker */
+    .crt-flicker{
+      animation: flicker 6s infinite steps(100);
+    }
+    @keyframes flicker{
+      0%, 100% { opacity: 1 }
+      50% { opacity: .98 }
+      78% { opacity: .97 }
+      80% { opacity: 1 }
+    }
+    /* Glowing neon text */
+    .neon{
+      text-shadow: 0 0 6px rgba(0,229,255,.8), 0 0 16px rgba(0,229,255,.5), 0 0 36px rgba(124,0,255,.25);
+    }
+    .magenta{ color: var(--accent-2) }
+    .cyan{ color: var(--accent) }
+    .purple{ color: var(--accent-3) }
+    .yellow{ color: var(--accent-4) }
+    a{ color: var(--accent); text-decoration: none }
+    a:hover{ text-decoration: underline }
+    .container{ width:min(1120px, 92%); margin:0 auto; }
+
+    /* Nav */
+    header{
+      position:sticky; top:0; z-index:30;
+      background: linear-gradient(180deg, rgba(11,15,20,.9) 0, rgba(11,15,20,.65) 100%);
+      backdrop-filter: blur(8px);
+      border-bottom:1px solid rgba(0,229,255,.12);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; text-transform:uppercase; letter-spacing:1px;
+      font-family:'Press Start 2P', monospace; font-size:14px;
+    }
+    .brand .cabinet{
+      width:28px; height:28px; display:inline-block;
+      filter: drop-shadow(0 0 6px rgba(255,0,168,.6));
+    }
+    .nav a{ font-size:18px; color:var(--muted) }
+    .nav .links{ display:flex; gap:20px; align-items:center }
+    .nav .cta{
+      padding:12px 16px; border:1px solid var(--accent); color:#001318; background:linear-gradient(180deg, var(--accent), #6af2ff);
+      box-shadow: var(--shadow);
+      font-weight:700; text-transform:uppercase; font-family:'Press Start 2P', monospace; font-size:12px;
+      border-radius:6px;
+    }
+    .hamburger{ display:none; cursor:pointer; width:38px; height:30px; position:relative }
+    .hamburger span, .hamburger::before, .hamburger::after{
+      content:""; position:absolute; left:0; right:0; height:3px; background:var(--ink); border-radius:2px;
+      box-shadow: 0 0 8px rgba(255,0,168,.5);
+    }
+    .hamburger span{ top:50%; transform:translateY(-50%) }
+    .hamburger::before{ top:0 }
+    .hamburger::after{ bottom:0 }
+
+    /* Hero */
+    .hero{
+      position:relative; padding:72px 0 40px; overflow:hidden;
+    }
+    .grid-bg{
+      position:absolute; inset:-40px -80px; z-index:-1; opacity:.25;
+      background-image:
+        linear-gradient(rgba(0,229,255,.12) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,0,168,.12) 2px, transparent 2px);
+      background-size: 60px 60px, 60px 60px;
+      background-position: -10px -10px;
+      transform: perspective(800px) rotateX(55deg) translateY(-120px);
+      transform-origin: top center;
+      filter: blur(.6px);
+    }
+    .hero-wrap{ display:grid; grid-template-columns: 1.1fr .9fr; gap:32px; align-items:center }
+    .eyebrow{
+      font-family:'Press Start 2P', monospace; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted);
+    }
+    h1{
+      font-family:'Press Start 2P', monospace;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height:1.2; margin:14px 0 16px; color:var(--ink);
+    }
+    .lead{
+      font-size: 22px; line-height:1.4; color:#cfe3ff; max-width:58ch; margin-bottom:20px;
+    }
+    .badges{ display:flex; gap:14px; flex-wrap:wrap; margin:14px 0 10px }
+    .badge{
+      border:1px solid rgba(0,229,255,.25);
+      padding:6px 10px; font-size:16px; border-radius:6px; color:var(--muted);
+      background:rgba(12,18,26,.7)
+    }
+
+    .cta-row{ display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin:6px 0 6px }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 18px; border-radius:10px; border:2px solid var(--accent);
+      background: radial-gradient(120% 120% at 50% -20%, rgba(0,229,255,.35), rgba(124,0,255,.12) 60%, rgba(0,0,0,.2)),
+                  linear-gradient(180deg, rgba(0,229,255,.18), rgba(124,0,255,.15));
+      color:var(--ink); font-weight:700; text-transform:uppercase; letter-spacing:1px;
+      font-family:'Press Start 2P', monospace; font-size:12px; box-shadow: var(--shadow); cursor:pointer;
+    }
+    .btn:hover{ transform:translateY(-1px) scale(1.01) }
+    .btn.secondary{ border-color: rgba(255,0,168,.8); background:linear-gradient(180deg, rgba(255,0,168,.22), rgba(124,0,255,.12)); }
+    .mini{ font-size:14px; color:var(--muted) }
+
+    .cabinet-wrap{ position:relative; min-height:360px }
+    .cabinet-wrap svg{ width:100%; max-width:520px; display:block; margin:0 auto; filter: drop-shadow(0 0 14px rgba(255,0,168,.45)) drop-shadow(0 0 24px rgba(0,229,255,.25)); }
+    .crt{
+      animation: screenPulse 4s infinite ease-in-out;
+    }
+    @keyframes screenPulse{
+      0%,100%{ filter:brightness(1) contrast(1) }
+      50%{ filter:brightness(1.06) contrast(1.04) }
+    }
+    /* Cashflow game screen */
+    .game-wrap{
+      width:100%; max-width:520px; margin:0 auto; padding:12px 12px 10px; border-radius:14px;
+      background: linear-gradient(180deg, rgba(10,16,24,.9), rgba(6,10,16,.9));
+      border:1px solid rgba(0,229,255,.18);
+      box-shadow: var(--shadow);
+    }
+    .game-title{
+      font-family:'Press Start 2P', monospace; font-size:12px; letter-spacing:1px; color:#cfe3ff; margin-bottom:8px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .game-screen{ position:relative; border-radius:10px; overflow:hidden; border:2px solid rgba(0,229,255,.35);
+      background: radial-gradient(120% 120% at 50% -10%, rgba(0,229,255,.2), rgba(124,0,255,.08) 60%, rgba(0,0,0,.2));
+      image-rendering: pixelated;
+    }
+    .game-screen canvas{ width:100%; height:auto; display:block; filter:contrast(1.08) saturate(1.08) }
+    .screen-lines{ position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.35;
+      background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0px, rgba(0,0,0,.28) 2px, rgba(0,0,0,0) 4px, rgba(0,0,0,0) 6px);
+    }
+    .game-hud{
+      margin-top:8px; display:flex; gap:10px; align-items:center; justify-content:space-between; color:#beddff;
+      font-family:'Press Start 2P', monospace; font-size:10px; letter-spacing:.5px;
+    }
+
+    /* Marquee */
+    .tape{
+      margin: 28px 0; border-top:1px solid rgba(0,229,255,.12); border-bottom:1px solid rgba(0,229,255,.12);
+      background:linear-gradient(90deg, rgba(124,0,255,.14), rgba(0,229,255,.06));
+      overflow:hidden;
+    }
+    .tape .inner{
+      display:flex; gap:42px; padding:12px 0; white-space:nowrap; animation: marquee 22s linear infinite;
+      font-family:'Press Start 2P', monospace; font-size:12px; color:#c6dfff;
+    }
+    @keyframes marquee{ to{ transform: translateX(-50%) } }
+
+    /* Sections */
+    section{ padding:46px 0 }
+    .section-title{
+      font-family:'Press Start 2P', monospace; font-size:20px; letter-spacing:1px; margin-bottom:20px;
+    }
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .card{
+      background: rgba(10,16,24,.6);
+      border:1px solid rgba(0,229,255,.12);
+      border-radius:12px; padding:18px;
+    }
+    .card:hover{ border-color: rgba(255,0,168,.32) }
+    .icon{
+      width:36px; height:36px; margin-bottom:8px; image-rendering: pixelated; filter: drop-shadow(0 0 8px rgba(0,229,255,.5));
+    }
+    .card h3{
+      margin:6px 0 6px; font-size:20px; font-family:'Press Start 2P', monospace
+    }
+    .card p{ color:#cfe3ff; font-size:20px; line-height:1.35 }
+
+    /* Levels modal */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(3,6,10,.75); backdrop-filter: blur(6px);
+      display:none; align-items:center; justify-content:center; z-index:50;
+    }
+    .modal{ width:min(740px, 92%); background: linear-gradient(180deg, #0a1018, #090d13);
+      border:1px solid rgba(0,229,255,.2); border-radius:12px; padding:16px 16px 8px; box-shadow: var(--shadow);
+    }
+    .levels{ display:grid; gap:12px; grid-template-columns: repeat(2, 1fr); margin-top:10px }
+    .level{
+      border:1px solid rgba(255,0,168,.24); border-radius:10px; padding:14px;
+      background: rgba(12,18,26,.7);
+      cursor:pointer;
+    }
+    .level:hover{ border-color: rgba(255,0,168,.5) }
+    .level h4{ font-family:'Press Start 2P', monospace; margin:0 0 6px; font-size:14px }
+    .level p{ margin:0; color:#cfe3ff; font-size:18px }
+    .modal h3{ font-family:'Press Start 2P', monospace; margin:6px 0 8px; font-size:16px }
+
+    /* Lead form */
+    .form-wrap{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:18px; align-items:start;
+    }
+    form{
+      background: rgba(10,16,24,.6);
+      border:1px solid rgba(0,229,255,.12);
+      border-radius:12px; padding:16px;
+    }
+    label{ display:block; font-family:'Press Start 2P', monospace; font-size:12px; color:#a9c2d8; margin:10px 0 6px }
+    input, select, textarea{
+      width:100%; padding:12px 12px; border-radius:8px; border:1px solid rgba(0,229,255,.18);
+      background:#0b121a; color:var(--ink); font-size:18px; outline:none;
+    }
+    input:focus, select:focus, textarea:focus{ border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(255,0,168,.2) }
+    .form-row{ display:grid; grid-template-columns: repeat(2, 1fr); gap:12px }
+    .submit{
+      margin-top:12px;
+      width:100%; padding:14px; border-radius:10px;
+      border:2px solid var(--good);
+      background:linear-gradient(180deg, rgba(90,255,123,.28), rgba(0,0,0,.2));
+      color:#0c1b12; font-family:'Press Start 2P', monospace; text-transform:uppercase; letter-spacing:1px; cursor:pointer;
+      box-shadow: 0 0 12px rgba(90,255,123,.25);
+    }
+    .legal{ color:#8da5bb; font-size:14px; margin-top:10px }
+
+    .aside{
+      background: rgba(10,16,24,.6);
+      border:1px solid rgba(255,0,168,.18);
+      border-radius:12px; padding:16px;
+    }
+    .aside h4{ font-family:'Press Start 2P', monospace; margin:0 0 10px; font-size:14px }
+    .aside ul{ margin:0; padding-left:18px }
+    .aside li{ margin:6px 0; color:#cfe3ff; font-size:18px }
+
+    /* FAQ */
+    details{
+      background: rgba(10,16,24,.6);
+      border:1px solid rgba(0,229,255,.12);
+      border-radius:12px; padding:12px 14px; margin-bottom:10px;
+    }
+    summary{
+      list-style:none; cursor:pointer; font-family:'Press Start 2P', monospace; font-size:14px; color:#e3f1ff;
+    }
+    summary::-webkit-details-marker{ display:none }
+    details p{ color:#cfe3ff; font-size:18px; margin:8px 0 0 }
+
+    /* Footer */
+    footer{
+      padding:26px 0 40px; border-top:1px solid rgba(0,229,255,.12); color:#a3bad1;
+    }
+    .footgrid{
+      display:grid; gap:16px; grid-template-columns: 1.2fr .8fr;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero-wrap{ grid-template-columns:1fr; }
+      .form-wrap{ grid-template-columns:1fr }
+      .grid{ grid-template-columns:1fr; }
+      .footgrid{ grid-template-columns:1fr; }
+      .nav .links{ display:none }
+      .hamburger{ display:block }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"Arcade Capital",
+    "url":"https://example.com",
+    "description":"Small-business lending marketplace with a retro-arcade vibe. Compare offers fast.",
+    "logo":"https://dummyimage.com/240x240/0b0f14/00e5ff&text=AC",
+    "sameAs":[]
+  }
+  </script>
+</head>
+<body class="scanlines crt-flicker">
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="brand">
+        <svg class="cabinet" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="cab" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff00a8"/>
+              <stop offset="1" stop-color="#00e5ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 8h40l-6 10v30l-6 8H14l-6-8V18z" fill="url(#cab)" stroke="#8af" stroke-width="2"/>
+          <rect x="20" y="18" width="22" height="14" rx="2" fill="#05141c" stroke="#0ff" stroke-width="2"/>
+          <circle cx="24" cy="40" r="3" fill="#0ff"/><rect x="31" y="38" width="10" height="3" rx="1" fill="#ff00a8"/>
+        </svg>
+        <span class="neon">Arcade Capital</span>
+      </div>
+      <div class="links" aria-label="Site">
+        <a href="#how">How it works</a>
+        <a href="#levels">Loan types</a>
+        <a href="#faq">FAQ</a>
+        <a class="cta" href="#apply">Get Offers</a>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileMenu" hidden style="border-bottom:1px solid rgba(0,229,255,.12); background:rgba(8,12,18,.95);">
+    <div class="container" style="padding:8px 0 14px; display:grid; gap:10px">
+      <a href="#how">How it works</a>
+      <a href="#levels">Loan types</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="#apply" style="justify-self:start">Get Offers</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="container hero-wrap">
+        <div>
+          <div class="eyebrow">Now playing: CASHFLOW</div>
+          <h1 class="neon">Cashflow — Level up your capital.</h1>
+          <p class="lead">Compare offers from vetted business lenders without a hard credit pull. Funding in 24–72 hours. One simple application, many options.</p>
+          <div class="badges">
+            <span class="badge">No hard pull</span>
+            <span class="badge">Secure & private</span>
+            <span class="badge">50+ lenders</span>
+            <span class="badge">US businesses</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#apply" aria-label="Start your application">
+              ▶ Start — Get Offers
+            </a>
+            <button class="btn secondary" id="openLevels" aria-haspopup="dialog" aria-controls="levelsModal">Choose Level</button>
+            <span class="mini">Takes ~3 minutes. Funding as fast as next day.</span>
+          </div>
+        </div>
+        <div class="cabinet-wrap" aria-hidden="true">
+          <div class="game-wrap">
+            <div class="game-title">
+              <span class="cyan">▶</span>
+              <span>Cashflow — Press ← → to move</span>
+            </div>
+            <div class="game-screen">
+              <canvas id="cashflowCanvas" width="480" height="280" aria-label="Cashflow gameplay"></canvas>
+              <div class="screen-lines"></div>
+            </div>
+            <div class="game-hud">
+              <div>SCORE: <span class="yellow" id="scoreValue">000000</span></div>
+              <div>STREAK: <span class="cyan" id="streakValue">0</span></div>
+              <div>MISS: <span class="magenta" id="missValue">0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tape" aria-hidden="true">
+        <div class="inner">
+          <span>Trusted by restaurateurs • retailers • e‑comm • trades • services</span>
+          <span> | </span>
+          <span>Funding in 24–72 hours</span>
+          <span> | </span>
+          <span>No hard credit pull</span>
+          <span> | </span>
+          <span>One application, many lenders</span>
+          <span> | </span>
+          <span>Transparent rates</span>
+          <span> | </span>
+          <span>Human support</span>
+          <span> | </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2 class="section-title neon">How it works</h2>
+        <div class="grid">
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00e5ff" d="M4 3h16v2H4zM6 7h12v2H6zM8 11h8v2H8zM10 15h4v2h-4zM4 19h16v2H4z"/></svg>
+            <h3>1. One credit-free pre‑qual</h3>
+            <p>Tell us about your business, revenue, and time in business. No hard pull to see options.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff00a8" d="M5 4h14l-2 14H7L5 4zm4 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 .001-3.999A2 2 0 0 0 15 21z"/></svg>
+            <h3>2. Compare lenders</h3>
+            <p>We match you with curated lenders. See terms side‑by‑side. Pick what fits your cash flow.</p>
+          </div>
+          <div class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#7c00ff" d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            <h3>3. Fund fast</h3>
+            <p>Complete docs digitally. Many deals fund within 24–72 hours, sometimes same‑day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels">
+      <div class="container">
+        <h2 class="section-title neon">Pick your level</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Working Capital</h3>
+            <p>General cash for inventory, marketing, payroll. Flexible terms for fast moves.</p>
+          </div>
+          <div class="card">
+            <h3>Line of Credit</h3>
+            <p>On‑demand funds up to a limit. Draw only what you need, pay interest on what you use.</p>
+          </div>
+          <div class="card">
+            <h3>Equipment Financing</h3>
+            <p>Acquire gear or vehicles with fixed terms. Collateralized, often lower rates.</p>
+          </div>
+          <div class="card">
+            <h3>SBA 7(a)/504</h3>
+            <p>Longer terms, lower APRs for qualified businesses. Great for expansion.</p>
+          </div>
+          <div class="card">
+            <h3>Invoice/AR</h3>
+            <p>Advance on unpaid invoices. Improve cash flow without new debt.</p>
+          </div>
+          <div class="card">
+            <h3>Revenue‑Based</h3>
+            <p>Daily/weekly splits that flex with sales. Fast approvals, minimal paperwork.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="container">
+        <h2 class="section-title neon">Press Start — Get Offers</h2>
+        <div class="form-wrap">
+          <form id="leadForm" novalidate>
+            <div class="form-row">
+              <div>
+                <label for="bizName">Business name</label>
+                <input id="bizName" name="bizName" required placeholder="e.g., Night City Deli" />
+              </div>
+              <div>
+                <label for="contactName">Your name</label>
+                <input id="contactName" name="contactName" required placeholder="e.g., Sam V." />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@business.com" />
+              </div>
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="(555) 123‑4567" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="revenue">Monthly revenue (USD)</label>
+                <select id="revenue" name="revenue" required>
+                  <option value="">Select...</option>
+                  <option value="under_10k">Under $10k</option>
+                  <option value="10k_25k">$10k–$25k</option>
+                  <option value="25k_50k">$25k–$50k</option>
+                  <option value="50k_100k">$50k–$100k</option>
+                  <option value="over_100k">Over $100k</option>
+                </select>
+              </div>
+              <div>
+                <label for="timeInBiz">Time in business</label>
+                <select id="timeInBiz" name="timeInBiz" required>
+                  <option value="">Select...</option>
+                  <option value="lt_6mo">Under 6 months</option>
+                  <option value="6_12">6–12 months</option>
+                  <option value="1_2">1–2 years</option>
+                  <option value="2p">2+ years</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="credit">FICO range</label>
+                <select id="credit" name="credit" required>
+                  <option value="">Select...</option>
+                  <option value="500_599">500–599</option>
+                  <option value="600_649">600–649</option>
+                  <option value="650_699">650–699</option>
+                  <option value="700p">700+</option>
+                </select>
+              </div>
+              <div>
+                <label for="use">Use of funds</label>
+                <input id="use" name="use" placeholder="Inventory, marketing, hiring..." />
+              </div>
+            </div>
+            <button class="submit" type="submit">Press Start</button>
+            <div class="legal">By pressing Start, you agree to our Terms and acknowledge our Privacy Policy. Checking offers won’t affect your credit score.</div>
+          </form>
+
+          <aside class="aside">
+            <h4 class="neon">Why Arcade Capital?</h4>
+            <ul>
+              <li>No hard credit pull to see offers</li>
+              <li>Compare multiple lenders at once</li>
+              <li>Transparent terms, human help</li>
+              <li>Most industries supported</li>
+              <li>Funding in as little as 24–72 hours</li>
+            </ul>
+            <div style="margin-top:14px; font-family:'Press Start 2P', monospace; font-size:12px; color:#a9c2d8">
+              SCORE: <span class="yellow">000000</span> • CREDITS: <span class="cyan">∞</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title neon">FAQ</h2>
+        <details>
+          <summary>Will checking my options hurt my credit?</summary>
+          <p>No. We use a soft check or alternative data for pre‑qualification. A hard pull happens only if you choose an offer and proceed with that lender.</p>
+        </details>
+        <details>
+          <summary>How fast can I get funded?</summary>
+          <p>Many working capital and revenue‑based products can fund in 24–72 hours after receiving documents. SBA takes longer due to underwriting.</p>
+        </details>
+        <details>
+          <summary>What documents will I need?</summary>
+          <p>Typically 3–6 months of bank statements, a driver’s license, and basic business info. Some lenders may request additional docs.</p>
+        </details>
+        <details>
+          <summary>What are the fees?</summary>
+          <p>We don’t charge application fees. Lenders may have origination or closing costs, disclosed upfront before you proceed.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footgrid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <svg class="cabinet" viewBox="0 0 64 64" aria-hidden="true">
+            <defs><linearGradient id="cab2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff00a8"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>
+            <path d="M8 8h40l-6 10v30l-6 8H14l-6-8V18z" fill="url(#cab2)" stroke="#8af" stroke-width="2"/>
+          </svg>
+          <span>Arcade Capital</span>
+        </div>
+        <div>Compare small‑business financing offers. Retro vibes, real results.</div>
+        <div style="margin-top:10px; font-size:14px">© <span id="year"></span> Arcade Capital. All rights reserved.</div>
+      </div>
+      <div>
+        <div style="margin-bottom:10px">Contact</div>
+        <div>Email: hello@example.com</div>
+        <div>Phone: (555) 555‑1212</div>
+        <div style="margin-top:10px">
+          <a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Disclosures</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Levels Modal -->
+  <div class="modal-backdrop" id="levelsModal" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+    <div class="modal">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+        <h3 id="levelsTitle" class="neon">Choose your level</h3>
+        <button class="btn secondary" id="closeLevels" aria-label="Close">✕</button>
+      </div>
+      <div class="levels">
+        <div class="level" data-level="Working Capital">
+          <h4>Working Capital</h4>
+          <p>Unsecured, fast approvals. Great for quick wins.</p>
+        </div>
+        <div class="level" data-level="Line of Credit">
+          <h4>Line of Credit</h4>
+          <p>Draw when needed. Pay for what you use.</p>
+        </div>
+        <div class="level" data-level="Equipment Financing">
+          <h4>Equipment Financing</h4>
+          <p>Lower rates with collateralized gear.</p>
+        </div>
+        <div class="level" data-level="SBA 7(a)/504">
+          <h4>SBA 7(a)/504</h4>
+          <p>Long terms, lower APRs if you qualify.</p>
+        </div>
+      </div>
+      <div style="margin-top:12px; color:#cfe3ff; font-size:18px">Tip: You can switch levels later during matchmaking.</div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    const ham = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    ham?.addEventListener('click', () => {
+      const open = menu.hasAttribute('hidden') ? false : true;
+      if(open){ menu.setAttribute('hidden',''); ham.setAttribute('aria-expanded','false'); }
+      else { menu.removeAttribute('hidden'); ham.setAttribute('aria-expanded','true'); }
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Levels modal
+    const openBtn = document.getElementById('openLevels');
+    const closeBtn = document.getElementById('closeLevels');
+    const modal = document.getElementById('levelsModal');
+    function openModal(){ modal.style.display='flex'; document.body.style.overflow='hidden'; }
+    function closeModal(){ modal.style.display='none'; document.body.style.overflow=''; }
+    openBtn?.addEventListener('click', openModal);
+    closeBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    modal.querySelectorAll('.level').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const val = el.dataset.level || '';
+        closeModal();
+        // prefill use field
+        const use = document.getElementById('use');
+        if(use && !use.value) use.value = val;
+        document.getElementById('apply')?.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Simple form validation
+    const form = document.getElementById('leadForm');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const required = Array.from(form.querySelectorAll('[required]'));
+      let ok = true;
+      required.forEach(f=>{
+        if(!f.value){ ok = false; f.setAttribute('aria-invalid','true'); f.focus({preventScroll:true}); }
+        else f.removeAttribute('aria-invalid');
+      });
+      const email = document.getElementById('email');
+      if(email && !/^\S+@\S+\.\S+$/.test(email.value)){ ok=false; email.setAttribute('aria-invalid','true'); email.focus({preventScroll:true}); }
+      if(!ok) return;
+      // Fake submit
+      alert('🎉 Credit-free pre-qual started! A funding guide will reach out shortly.');
+      form.reset();
+    });
+
+    // Konami code easter egg: Up Up Down Down Left Right Left Right B A
+    (function(){
+      const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+      let pos = 0;
+      window.addEventListener('keydown', (e)=>{
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if(key === seq[pos]){ pos++; if(pos === seq.length){ pos = 0; document.body.classList.toggle('crt-flicker'); alert('Cheat unlocked: No application fees (there weren’t any).'); } }
+        else { pos = 0; }
+      });
+    })();
+
+    // Cashflow mini-game (hero)
+    (function(){
+      const canvas = document.getElementById('cashflowCanvas');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Game state
+      const player = { x: w/2, y: h-28, w: 44, h: 10, speed: 4.2 };
+      let coins = [];
+      let lastSpawn = 0;
+      let spawnInterval = 600; // ms
+      let score = 0;
+      let streak = 0;
+      let miss = 0;
+      let left = false, right = false;
+      let running = true;
+
+      const scoreEl = document.getElementById('scoreValue');
+      const streakEl = document.getElementById('streakValue');
+      const missEl = document.getElementById('missValue');
+
+      function rand(min, max){ return Math.random() * (max - min) + min; }
+
+      function spawnCoin(){
+        const size = rand(6, 12);
+        coins.push({ x: rand(10, w-10), y: -size, r: size, vy: rand(1.2, 2.4) });
+      }
+
+      function drawBackground(){
+        // subtle grid horizon
+        ctx.clearRect(0,0,w,h);
+        ctx.fillStyle = '#061018';
+        ctx.fillRect(0,0,w,h);
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.strokeStyle = '#0ff';
+        ctx.lineWidth = 1;
+        // horizontal lines
+        for(let y=60; y<h; y+=18){
+          ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+        }
+        // vertical lines
+        for(let x=0; x<w; x+=28){
+          ctx.beginPath(); ctx.moveTo(x,60); ctx.lineTo(x,h); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawPlayer(){
+        ctx.save();
+        // neon tray
+        ctx.fillStyle = '#00e5ff';
+        ctx.shadowColor = 'rgba(0,229,255,.6)';
+        ctx.shadowBlur = 12;
+        ctx.fillRect(player.x - player.w/2, player.y, player.w, player.h);
+        ctx.restore();
+      }
+
+      function drawCoin(c){
+        ctx.save();
+        // Neon green dollar symbol
+        ctx.shadowColor = 'rgba(90,255,123,.7)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#5aff7b';
+        const fontSize = Math.max(12, Math.round(c.r * 2));
+        ctx.font = `bold ${fontSize}px VT323`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('$', c.x, c.y);
+        ctx.restore();
+      }
+
+      function update(dt, now){
+        // controls
+        if(left) player.x -= player.speed * dt; if(right) player.x += player.speed * dt;
+        player.x = Math.max(player.w/2, Math.min(w - player.w/2, player.x));
+
+        // spawn
+        if(now - lastSpawn > spawnInterval){
+          spawnCoin(); lastSpawn = now; // adjust interval by streak
+          spawnInterval = Math.max(260, 600 - streak * 10);
+        }
+        // move coins
+        for(const c of coins){ c.y += c.vy * (dt*2.2); }
+        // collisions and misses
+        const trayLeft = player.x - player.w/2;
+        const trayRight = player.x + player.w/2;
+        coins = coins.filter(c => {
+          if(c.y + c.r >= player.y){
+            if(c.x >= trayLeft && c.x <= trayRight){
+              // caught
+              score += 10 + Math.min(50, streak*2);
+              streak += 1;
+              return false;
+            } else {
+              // missed
+              miss += 1; streak = 0;
+              return false;
+            }
+          }
+          return c.y - c.r <= h + 10;
+        });
+        // HUD
+        if(scoreEl) scoreEl.textContent = String(score).padStart(6,'0');
+        if(streakEl) streakEl.textContent = String(streak);
+        if(missEl) missEl.textContent = String(miss);
+      }
+
+      // input
+      window.addEventListener('keydown', (e)=>{
+        if(e.key === 'ArrowLeft') left = true;
+        if(e.key === 'ArrowRight') right = true;
+      });
+      window.addEventListener('keyup', (e)=>{
+        if(e.key === 'ArrowLeft') left = false;
+        if(e.key === 'ArrowRight') right = false;
+      });
+      window.addEventListener('blur', ()=> running = false);
+      window.addEventListener('focus', ()=> { running = true; last = performance.now(); raf(); });
+
+      // loop
+      let last = performance.now();
+      function raf(){
+        if(!running) return; // paused
+        const now = performance.now();
+        const dt = Math.min(33, now - last) / 16.67; // ~frames
+        last = now;
+        drawBackground();
+        update(dt, now);
+        for(const c of coins) drawCoin(c);
+        drawPlayer();
+        requestAnimationFrame(raf);
+      }
+      // kick off
+      drawBackground(); drawPlayer();
+      requestAnimationFrame(raf);
+    })();
+  </script>
+</body>
+</html>
